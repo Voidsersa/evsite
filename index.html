@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Эвочки ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ min-height:100vh;overflow-x:hidden;color:white;
+ font-family:Montserrat,sans-serif;
+ background:radial-gradient(ellipse at 50% 100%,#500b20,transparent 60%),linear-gradient(145deg,#080408,#19050e 60%,#090407)
+}
+#particles{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.particle{position:absolute;bottom:-30px;animation:floatUp linear forwards;opacity:0}
+@keyframes floatUp{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-110vh) rotate(300deg);opacity:0}}
+.star{position:fixed;width:2px;height:2px;background:white;border-radius:50%;box-shadow:0 0 8px white;animation:twinkle 2s infinite alternate;pointer-events:none}
+@keyframes twinkle{from{opacity:.15;transform:scale(.7)}to{opacity:.9;transform:scale(1.5)}}
+.screen{min-height:100vh;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:30px 18px;position:relative;z-index:1;text-align:center}
+.hidden{display:none!important}
+h1,h2,.script{font-family:"Great Vibes",cursive;font-weight:normal}
+h1{font-size:clamp(58px,12vw,100px);color:#ffb6c8;text-shadow:0 0 20px #ff174f,0 0 55px #a00036;animation:glow 3s infinite alternate}
+h2{font-size:clamp(42px,8vw,65px);color:#ff9db7;margin-bottom:15px}
+@keyframes glow{from{text-shadow:0 0 15px #ff174f}to{text-shadow:0 0 35px #ff174f,0 0 75px #a00036}}
+.subtitle{color:#e5b9c6;font-size:12px;letter-spacing:3px;margin:15px 0 30px;line-height:1.8}
+button{border:1px solid rgba(255,130,165,.7);background:linear-gradient(135deg,#8f1238,#d52b59);color:white;padding:14px 28px;border-radius:40px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:13px;letter-spacing:1px;box-shadow:0 0 25px #ff145033;transition:.3s;margin:8px}
+button:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 0 35px #ff1450a6}
+.heart{font-size:85px;color:#ff174f;text-shadow:0 0 30px #ff174f;animation:heartbeat 1.3s infinite;margin:15px}
+@keyframes heartbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.18)}30%{transform:scale(1)}45%{transform:scale(1.12)}}
+.card{width:min(100%,650px);padding:35px 25px;background:#19050fd1;border:1px solid #ff6e9640;border-radius:25px;box-shadow:0 0 60px #b4003c26;backdrop-filter:blur(12px)}
+.letter{color:#f4dce4;font-size:14px;line-height:2;white-space:pre-line;text-align:left;min-height:150px}
+.rose{font-size:65px;display:inline-block;filter:drop-shadow(0 0 15px #ff174f);animation:roseFloat 3s ease-in-out infinite;margin:10px}
+@keyframes roseFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(5deg)}}
+.envelope-scene{position:relative;width:min(320px,85vw);height:210px;margin:35px auto;cursor:pointer;perspective:900px}
+.envelope-body{position:absolute;bottom:0;width:100%;height:145px;background:linear-gradient(145deg,#a71943,#5c0927);border-radius:8px;box-shadow:0 0 35px #a0003b66;z-index:2}
+.envelope-body:before,.envelope-body:after{content:"";position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.envelope-body:before{left:0;border-width:72px 160px 0 0;border-color:#d33b66 transparent transparent}
+.envelope-body:after{right:0;border-width:72px 0 0 160px;border-color:#b51b49 transparent transparent}
+.envelope-flap{position:absolute;top:65px;left:0;width:0;height:0;border-left:160px solid transparent;border-right:160px solid transparent;border-top:100px solid #ed6489;transform-origin:top;transition:transform 1s;z-index:4}
+.envelope-paper{position:absolute;left:7%;bottom:12px;width:86%;height:130px;background:#fff0f3;color:#861735;border-radius:5px;display:flex;align-items:center;justify-content:center;flex-direction:column;font-family:"Great Vibes",cursive;font-size:35px;box-shadow:0 0 15px #0005;transition:transform 1s;z-index:1}
+.envelope-paper span{font-family:Montserrat,sans-serif;font-size:10px;letter-spacing:2px;margin-top:8px}
+.envelope-scene.opened .envelope-flap{transform:rotateX(180deg);z-index:0}
+.envelope-scene.opened .envelope-paper{transform:translateY(-125px);z-index:3}
+.intro-hint{color:#e7a5b8;font-size:12px;letter-spacing:2px;margin-top:20px;line-height:1.8}
+#enterButton{opacity:0;transform:translateY(15px);transition:.7s;pointer-events:none}
+#enterButton.visible{opacity:1;transform:translateY(0);pointer-events:auto}
+.envelope{font-size:100px;cursor:pointer;display:inline-block;filter:drop-shadow(0 0 20px #ff174f);animation:heartbeat 2s infinite}
+.secret{color:#f5d6e0;font-size:15px;line-height:2;margin:25px auto;max-width:470px;white-space:pre-line;animation:appear 1.5s}
+@keyframes appear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.small{color:#c99aaa;font-size:11px;margin-top:20px}
+.music-note{position:fixed;top:15px;right:15px;z-index:5;color:#ffb6c8;font-size:11px;background:#320514cc;padding:10px 15px;border-radius:30px;max-width:calc(100vw - 30px)}
+@media(max-width:500px){.card{padding:25px 18px}.letter{font-size:13px}button{padding:13px 20px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+
+<body>
+<div id="particles"></div>
+
+<audio id="bgMusic" loop preload="auto">
+ <source src="./music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="music-note" id="musicStatus">♫ Музыка ещё не запущена</div>
+
+<!-- ЗАСТАВКА -->
+<section class="screen" id="intro">
+ <div class="rose">🌹</div>
+ <h2>Для тебя...</h2>
+ <p class="subtitle">ТЕБЕ ПРИШЛО ОДНО ОСОБЕННОЕ ПИСЬМО</p>
+ <div class="envelope-scene" id="introEnvelope" onclick="openEnvelope()">
+  <div class="envelope-paper">Для Эвочки<span>С ЛЮБОВЬЮ ❤️</span></div>
+  <div class="envelope-body"></div>
+  <div class="envelope-flap"></div>
+ </div>
+ <p class="intro-hint" id="introHint">НАЖМИ НА КОНВЕРТ</p>
+ <button id="enterButton" onclick="enterWebsite()">Прочитать письмо ❤️</button>
+</section>
+
+<!-- ГЛАВНЫЙ ЭКРАН -->
+<section class="screen hidden" id="start">
+ <div class="rose">🌹</div>
+ <div class="heart">♥</div>
+ <h1>Для Эвочки</h1>
+ <p class="subtitle">ОДНА МАЛЕНЬКАЯ ИСТОРИЯ О ЛЮБВИ</p>
+ <button onclick="openLetter()">Открыть моё письмо ❤️</button>
+ <p class="small">Некоторые чувства невозможно выразить словами...</p>
+</section>
+
+<!-- ПИСЬМО -->
+<section class="screen hidden" id="letterScreen">
+ <div class="card">
+  <h2>Моя любимая...</h2>
+  <div class="letter" id="letterText"></div>
+  <div style="text-align:center;margin-top:25px">
+   <button onclick="openSecret()">У меня есть ещё кое-что...</button>
+  </div>
+ </div>
+</section>
+
+<!-- СЕКРЕТ -->
+<section class="screen hidden" id="secretScreen">
+ <div class="card">
+  <h2>Маленький секрет</h2>
+  <p style="color:#eac3d0;margin-bottom:25px">Здесь кое-что, что я хотел сказать тебе отдельно...</p>
+  <div class="envelope" onclick="revealSecret()">💌</div>
+  <div id="secretMessage" class="secret hidden">Знаешь, если бы мне снова пришлось выбирать,
+я бы снова выбрал тебя.
+
+Среди миллионов людей, случайных встреч
+и бесконечных дорог — именно тебя. ❤️
+
+Ты делаешь мой мир особенным.</div>
+  <button onclick="openSurprise()">А теперь сюрприз ✨</button>
+ </div>
+</section>
+
+<!-- ФИНАЛ -->
+<section class="screen hidden" id="surprise">
+ <div class="rose">🌹</div>
+ <h1>Я тебя люблю</h1>
+ <div class="heart">♥</div>
+ <p class="subtitle">СЕГОДНЯ, ЗАВТРА И КАЖДЫЙ ДЕНЬ</p>
+ <div style="margin:15px 0">
+  <span class="rose">🌹</span><span class="rose">🌹</span><span class="rose">🌹</span>
+ </div>
+ <button onclick="celebrate()">Подарить тебе миллион сердец ❤️</button>
+ <button onclick="backToStart()">Посмотреть ещё раз</button>
+ <p class="small">С любовью. Твой ❤️</p>
+</section>
+
+<script>
+const message = `Я даже не знаю, с чего начать...
+
+Наверное, с самого главного — я очень рад, что ты есть в моей жизни.
+
+Ты стала для меня человеком, о котором хочется думать, которому хочется улыбаться и с которым хочется делиться каждым моментом.
+
+Мне нравится твоя улыбка, твой характер, твои маленькие привычки и всё то, что делает тебя именно тобой.
+
+Я не обещаю, что каждый день будет идеальным.
+Но я обещаю стараться делать тебя счастливой,
+поддерживать тебя и напоминать о том, насколько ты мне дорога.
+
+Спасибо тебе за то, что ты рядом.
+
+Я очень сильно тебя люблю, Эвочка. ❤️`;
+
+let typingInterval;
+let envelopeOpened = false;
+let musicStarted = false;
+
+const music = document.getElementById("bgMusic");
+const musicStatus = document.getElementById("musicStatus");
+
+async function startMusic() {
+ if (musicStarted) return;
+ try {
+  await music.play();
+  musicStarted = true;
+  musicStatus.textContent = "♫ Музыка играет ❤️";
+ } catch (error) {
+  musicStatus.textContent = "Музыка не запустилась — проверь music.mp3";
+  console.error("Ошибка воспроизведения:", error);
+ }
+}
+
+function showScreen(id) {
+ document.querySelectorAll(".screen").forEach(screen => screen.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+}
+
+function openEnvelope() {
+ if (envelopeOpened) return;
+ envelopeOpened = true;
+
+ // Запускаем музыку непосредственно при нажатии на конверт
+ startMusic();
+
+ document.getElementById("introEnvelope").classList.add("opened");
+ document.getElementById("introHint").textContent = "ОДНО ПИСЬМО. ОДНО ОСОБЕННОЕ ЧУВСТВО.";
+
+ setTimeout(() => document.getElementById("enterButton").classList.add("visible"), 1100);
+ createBurst(25);
+}
+
+function enterWebsite() {
+ showScreen("start");
+ createBurst(35);
+}
+
+function openLetter() {
+ showScreen("letterScreen");
+ const text = document.getElementById("letterText");
+ text.textContent = "";
+ clearInterval(typingInterval);
+ let i = 0;
+ typingInterval = setInterval(() => {
+  text.textContent += message[i];
+  i++;
+  if (i >= message.length) clearInterval(typingInterval);
+ }, 35);
+}
+
+function openSecret() { showScreen("secretScreen"); }
+
+function revealSecret() {
+ document.getElementById("secretMessage").classList.remove("hidden");
+ createBurst(35);
+}
+
+function openSurprise() {
+ showScreen("surprise");
+ createBurst(100);
+}
+
+function createParticle() {
+ const particle = document.createElement("div");
+ particle.className = "particle";
+ const symbols = ["♥","✦","♡","✨"];
+ particle.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+ particle.style.left = Math.random()*100+"vw";
+ particle.style.fontSize = (10+Math.random()*20)+"px";
+ particle.style.color = Math.random()>.5 ? "#ff527d" : "#ffc0d0";
+ particle.style.animationDuration = (5+Math.random()*8)+"s";
+ document.getElementById("particles").appendChild(particle);
+ setTimeout(() => particle.remove(),13000);
+}
+
+setInterval(createParticle,350);
+
+function createStars() {
+ for(let i=0;i<65;i++){
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  star.style.animationDelay=Math.random()*3+"s";
+  document.body.appendChild(star);
+ }
+}
+
+function createBurst(amount=100) {
+ for(let i=0;i<amount;i++){
+  const heart=document.createElement("div");
+  heart.textContent=Math.random()>.3?"❤️":"💗";
+  heart.style.position="fixed";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.top=(55+Math.random()*35)+"vh";
+  heart.style.fontSize=(15+Math.random()*25)+"px";
+  heart.style.pointerEvents="none";
+  heart.style.zIndex="10";
+  document.body.appendChild(heart);
+
+  const x=(Math.random()-.5)*500;
+  const y=-(200+Math.random()*600);
+
+  heart.animate([
+   {transform:"translate(0,0) scale(.5)",opacity:1},
+   {transform:`translate(${x}px,${y}px) scale(1.5)`,opacity:0}
+  ],{duration:1800+Math.random()*1600,easing:"ease-out"});
+
+  setTimeout(()=>heart.remove(),3600);
+ }
+}
+
+function celebrate(){createBurst(180);}
+
+function backToStart(){
+ clearInterval(typingInterval);
+ showScreen("start");
+}
+
+createStars();
+</script>
+</body>
+</html>
